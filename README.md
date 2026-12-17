@@ -58,3 +58,30 @@ mysql -u root -p ecommerce_analytics < backend\db\data.sql
 ```
 
 Use the same MySQL username in the command that has permission to insert data. If you have not loaded data, the app can still run but its pages will have no records to display.
+
+## SQL assessment examples
+
+`backend/db/assessment_queries.sql` contains read-only examples for revenue by month, category, product and customer; product ratings and popularity; products bought together; customer order summaries; and data-integrity checks. Run the file in MySQL Workbench after loading the sample data.
+
+## Verification
+
+The offline unit tests use Python's built-in `unittest` library and do not need a database:
+
+```powershell
+cd backend
+python -m unittest discover -s tests -v
+```
+
+To verify the configured MySQL database and the live read-only API, start MySQL, load the schema and sample data, configure `backend/.env`, then run:
+
+```powershell
+cd backend
+python verify_project.py
+```
+
+The verification script checks table counts, sample revenue, key analysis routes and page responses. It only reads from the database.
+The latest recorded run is in `VERIFICATION_RESULTS.md`; it distinguishes successful API/database checks from browser interactions that were not automated.
+
+## Presentation
+
+Open `presentation/index.html` in a browser. Use the left and right arrow keys to move between slides; use the print control to print or save the slide deck as a PDF. `DEMO_GUIDE.md` gives a short live demonstration sequence.
