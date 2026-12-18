@@ -1,41 +1,31 @@
-﻿# E-Commerce Database and Product Recommendation Analytics System
+# E-Commerce Database and Product Recommendation Analytics System
 
-## Working plan
+## Agreed project scope
 
-The project combines a seven-table MySQL database, a Python analytics/API backend, and a browser dashboard. The detailed Frontend and Backend Developer Guides give the most implementation-ready plan: Flask serves HTML pages and read-only JSON endpoints; the frontend uses HTML, CSS, JavaScript, and Chart.js. The dataset is simulated and reproducible, covering six categories and roughly 40 products, 200 customers, 1,500 orders, 3,500 order items, and 800 reviews over 12 months. Revenue uses Paid, Shipped, and Delivered orders only. Recommendation rules combine category preference, frequently bought together, and popularity.
+The submitted implementation is a MySQL-backed Flask application with a browser dashboard and read-only JSON API. It demonstrates a seven-table relational model, descriptive sales analysis, customer segmentation, product rankings and rule-based recommendations. The supplied records are a small generated teaching dataset; results are not claims about a real retailer.
 
-The original project documentation instead describes Streamlit and customer/product record creation and editing. The developer guides propose Flask and a read-only site, and explicitly say the team should agree to these changes and update the project document. Treat Flask/read-only as the current working direction; record the team's agreement before implementation locks the choice in.
+The implementation does not include account management, record creation or editing, checkout, payment processing, stock updates, or user authentication. The app uses Ghana cedi (GHS) for its example prices and revenue.
 
-## Four phases
+## Current deliverables
 
-### 1. Foundations: scope and schema
+- `backend/db/schema.sql` creates the database and seven related tables with primary keys, foreign keys, unique constraints, range checks and indexes.
+- `backend/db/data.sql` loads 6 categories, 5 customers, 12 products, 11 orders, 20 order items, 6 reviews and 10 customer preferences.
+- `backend/db/assessment_queries.sql` provides runnable SQL examples and integrity checks for the assessment.
+- `backend/app/` contains the Flask routes, database access and analytics logic.
+- `frontend/` contains the dashboard and customer, product, order, analytics and recommendation views.
+- `backend/tests/` contains offline unit tests; `backend/verify_project.py` checks the populated database through read-only app endpoints.
+- `presentation/index.html` is a browser-based presentation; `DEMO_GUIDE.md` provides a short demonstration sequence.
+- `Project_Work_Report_E-Commerce_Analytics_UMaT_Format_Group8.docx` documents the implementation and sample results; `VERIFICATION_RESULTS.md` records the latest checks.
 
-- Confirm the working decisions: Flask versus Streamlit, read-only versus record management, simulated versus public data, date range, and GHS currency.
-- Finalize the ER diagram and seven related tables: customers, categories, products, orders, order_items, reviews, and customer_preferences.
-- Create the MySQL schema and ERD; validate constraints and relationships. Sample data generation and loading will be done later.
-- Deliverable: agreed scope, ERD, and schema script.
+## Verification and hand-in steps
 
-### 2. Backend and analytics
+1. Create the database with `backend/db/schema.sql`, then load `backend/db/data.sql`.
+2. Configure `backend/.env` as described in `README.md` and start the Flask app.
+3. Run the offline suite with `python -m unittest discover -s tests` from `backend/`.
+4. Run the read-only database/API check with `python verify_project.py` from `backend/`.
+5. Review the report and refresh its contents and figure/table page references in Word if the layout changes.
+6. Present the browser dashboard using the sequence in `DEMO_GUIDE.md` and `presentation/index.html`.
 
-- Build the Flask application and a safe, read-only database connection.
-- Implement shared response shapes and validation for the documented page routes and JSON endpoints.
-- Calculate revenue, product rankings, customer segments, customer preferences, frequently-bought-together results, and recommendations.
-- Deliverable: functioning API backed by the populated database, with endpoint examples agreed with the frontend before integration.
+## Future work
 
-### 3. Frontend and integration
-
-- Build the dashboard and customer, product, order, analytics, and recommendation pages in `frontend/`.
-- Connect pages to the agreed API; show units/currency, loading/empty/error states, filters, and Chart.js visualizations.
-- Deliverable: integrated browser-based analytics system using live API data.
-
-### 4. Verification and project hand-in
-
-- Check database integrity, data-loading validation, analysis calculations, API input/error behavior, and end-to-end page behavior.
-- Produce report charts, screenshots, ERD, technical documentation, SQL/Python deliverables, and presentation materials.
-- Deliverable: verified project and complete student submission package.
-
-## Repository layout
-
-- `frontend/` — browser pages, styles, scripts, and charts.
-- `backend/` — Flask app, database access, analysis, data scripts, and backend documentation.
-- `PROJECT_PLAN.md` — this shared four-phase roadmap.
+The dataset is intentionally small. If the assessment expects more statistical power, expand it with a reproducible data-generation script and update every report result from that same dataset. Add write operations only if the instructor requires record management or transaction processing, then document and verify those flows separately.

@@ -171,9 +171,9 @@ Design choices: charts are drawn as dependency-free SVG (works offline, accessib
 
 ## 7. Verification
 
-`python -m unittest discover -s backend/tests -v` runs **22 tests, all passing**:
+`python -m unittest discover -s backend/tests -v` runs **28 tests, all passing**:
 * *Business rules (10 tests, no database)*: every segment boundary (90-day cut-off, VIP thresholds, New), metric calculation, popularity score.
-* *Integration (12 tests, real MySQL)*: exact row counts; order totals equal line sums; revenue by month, by category and on the dashboard agree to the cent; foreign keys enforced; pagination and total header; segment filter agrees with the segment summary; 10 invalid inputs return 400; four missing records return 404; recommendations never include bought products; all stats endpoints respond with p-values in [0, 1]; pages are served and path traversal is refused.
+* *Integration (18 tests, real MySQL, including input validation)*: exact row counts; order totals equal line sums; revenue by month, by category and on the dashboard agree to the cent; foreign keys enforced; pagination and total header; segment filter agrees with the segment summary; 10 invalid inputs return 400; four missing records return 404; recommendations never include bought products; all stats endpoints respond with p-values in [0, 1]; pages are served and path traversal is refused.
 
 Additional checks: `queries.sql` Q26 and Q27 (data quality) return zero rows; `operations.sql` runs twice without error (idempotent) and leaves the data unchanged; every page was loaded in a browser and showed no error notices.
 

@@ -11,4 +11,4 @@
 | **Documentation and technical report (10)** | Technical report, README with setup and troubleshooting, demo script, this map, commented SQL and code, developer guides | `docs/`, `README.md`, the PDFs in the repo root |
 | **Project demonstration and presentation (5)** | Timed 5-minute script and a back-up plan | `docs/DEMO_SCRIPT.md` |
 
-**Verification:** `python -m unittest discover -s backend/tests -v` (22 tests).
+**Verification:** `python -m unittest discover -s backend/tests -v` (28 tests).
