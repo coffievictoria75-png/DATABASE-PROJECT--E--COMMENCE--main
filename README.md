@@ -56,7 +56,7 @@ In PowerShell, from the project root:
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r backend\requirements.txt
-python run.py
+python backend\run.py
 ```
 
 Open <http://127.0.0.1:5000>. Stop with `Ctrl+C`. If PowerShell blocks activation, run `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` first.
@@ -67,7 +67,7 @@ Open <http://127.0.0.1:5000>. Stop with `Ctrl+C`. If PowerShell blocks activatio
 python -m unittest discover -s backend\tests -v
 ```
 
-28 tests: business rules (no database) and integration tests against the loaded database (skipped if MySQL is unreachable).
+22 tests: business rules (no database) and integration tests against the loaded database (skipped if MySQL is unreachable).
 
 ## API overview (all GET, read-only)
 
@@ -99,9 +99,3 @@ List endpoints return the total row count in the `X-Total-Count` header. Invalid
 | `mysql` is not recognised | Use the full path, e.g. `"C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe"`, or add that folder to PATH. |
 | Pages are empty | Load `data.sql` (step 1). |
 | A password containing `.` or `$` fails in PowerShell | Wrap it in single quotes. |
-
-## More material from the team
-
-* `backend/db/assessment_queries.sql`: extra read-only example queries (revenue by month, category, product and customer; ratings; bought together; integrity checks).
-* `presentation/index.html`: the earlier browser slide deck (arrow keys to move). `DEMO_GUIDE.md` is a short live-demo sequence.
-* `backend/verify_project.py` and `VERIFICATION_RESULTS.md`: an earlier verification script and its recorded run (written for the small sample data).
