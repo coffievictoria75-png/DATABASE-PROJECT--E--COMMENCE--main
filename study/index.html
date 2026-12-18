@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn the project: Group 8 study guide</title>
+<style>
+:root{--ink:#1c2230;--ink-2:#394258;--muted:#566074;--ground:#eef2f6;--panel:#fff;--line:#cdd4df;--line-strong:#a9b4c6;--accent:#c2410c;--accent-hover:#9a3412;--accent-soft:#fcebdd;--data:#1f6f8b;--ok:#1b5535;--ok-bg:#dff0e6;--bad:#84231a;--bad-bg:#f8dfda;
+--font-body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--font-display:"Bahnschrift","DIN Alternate","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 18px/1.6 var(--font-body);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--font-display);font-weight:600;text-wrap:balance}
+p{text-wrap:pretty}
+:focus-visible{outline:3px solid var(--data);outline-offset:2px;border-radius:4px}
+.wrap{max-width:820px;margin:0 auto;padding:40px 24px 80px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px;font-size:16px;color:var(--muted)}
+.top b{color:var(--ink)}
+.brand{font:600 20px var(--font-display);color:var(--ink)}
+h1{font-size:42px;line-height:1.1;margin-bottom:12px}
+.lead{font-size:20px;color:var(--ink-2);max-width:60ch}
+.bar{height:12px;border-radius:6px;background:#dbe1ea;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--data);border-radius:6px;transition:width .3s}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:28px}
+button{font:600 17px var(--font-body);height:52px;padding:0 26px;border-radius:8px;border:1.5px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;transition:background .15s}
+button:hover:not(:disabled){background:var(--accent-hover);border-color:var(--accent-hover)}
+button:disabled{opacity:.4;cursor:default}
+button.ghost{background:#fff;color:var(--ink);border-color:var(--line-strong)}
+button.ghost:hover:not(:disabled){background:var(--ground);border-color:var(--muted)}
+.overall{margin:28px 0 12px;display:grid;gap:10px}
+.overall .row{display:flex;justify-content:space-between;font-size:16px;color:var(--muted)}
+.topics{display:grid;gap:14px;margin-top:20px}
+.topic{display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 26px}
+.topic h2{font-size:24px}
+.topic p{color:var(--ink-2);font-size:17px;margin-top:4px}
+.topic .meta{font-size:16px;color:var(--muted);margin-top:8px}
+.tag{display:inline-block;padding:2px 12px;border-radius:99px;font-size:15px;font-weight:600;margin-left:8px;vertical-align:middle}
+.tag.pass{background:var(--ok-bg);color:var(--ok)}
+.tag.todo{background:#e7e9ee;color:#364055}
+.card-step{font-size:16px;color:var(--muted);margin-bottom:14px;display:flex;justify-content:space-between;gap:12px}
+.lesson h2{font-size:32px;line-height:1.15;margin-bottom:16px}
+.lesson p{margin-bottom:14px;font-size:19px}
+.lesson ul{margin:0 0 14px;padding-left:24px;font-size:19px}
+.lesson li{margin-bottom:8px}
+.remember{margin-top:22px;padding:18px 22px;background:var(--accent-soft);border:1.5px solid #f0bfa0;border-radius:10px;font-size:19px}
+.remember b{display:block;font:600 16px var(--font-body);color:var(--accent-hover);margin-bottom:4px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:26px}
+table.t{width:100%;border-collapse:collapse;font-size:17px;margin:6px 0 16px}
+table.t th{text-align:left;font:600 16px var(--font-body);color:var(--muted);padding:10px 12px;border-bottom:2px solid var(--ink)}
+table.t td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.q h2{font-size:28px;line-height:1.25;margin-bottom:22px}
+.opts{display:grid;gap:12px}
+.opt{display:block;width:100%;height:auto;min-height:56px;text-align:left;padding:14px 20px;background:#fff;color:var(--ink);border:1.5px solid var(--line-strong);font:500 18px/1.4 var(--font-body)}
+.opt:hover:not(:disabled){background:var(--ground);border-color:var(--muted)}
+.opt.right{background:var(--ok-bg);border-color:#2e7d4f;color:var(--ok)}
+.opt.wrong{background:var(--bad-bg);border-color:#b3382c;color:var(--bad)}
+.opt:disabled{opacity:1;cursor:default}
+.opt .lab{display:block;font-size:15px;font-weight:700;margin-bottom:2px}
+.why{margin-top:20px;padding:18px 22px;border-radius:10px;background:#fff;border:1.5px solid var(--line-strong);font-size:18px}
+.why.good{border-color:#2e7d4f}.why.bad{border-color:#b3382c}
+.why b{font-family:var(--font-display);font-size:20px}
+.scorebig{font:600 64px/1 var(--font-display);margin:10px 0 6px}
+.miss{margin-top:18px;display:grid;gap:10px}
+.miss div{padding:14px 18px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:17px;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.miss button{height:42px;font-size:16px;padding:0 16px;flex:none}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+@media(max-width:640px){h1{font-size:34px}.topic{grid-template-columns:1fr}.wrap{padding:24px 16px 60px}.lesson h2{font-size:27px}.q h2{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+/* ============ CONTENT ============ */
+const TOPICS = [
+{ id:"intro", title:"Start here: the whole project, no dashboards", blurb:"Seven small cards. After these you can explain the whole project in your own words.",
+cards:[
+ { h:"The shop and the owner", body:`<p>Picture a small online shop in Ghana. It sells everyday things: phones, clothes, groceries, kitchen items.</p><p>Every sale gets written down. After a year there are <b>1,500 orders</b> and nobody can see the big picture. The owner has four questions:</p><ul><li>Who are my best customers?</li><li>Which products sell?</li><li>What should I suggest to each customer?</li><li>Is the business growing?</li></ul><p>Our project answers those four questions.</p>`, rem:"Four owner questions: best customers, what sells, what to recommend, is it growing." },
+ { h:"Where the information lives: the database", body:`<p>A database is like <b>a few spreadsheets that are linked together</b>. Ours has seven of them, called tables:</p><ul><li><b>customers</b> and <b>products</b>: who buys and what is sold</li><li><b>orders</b>: one row per purchase</li><li><b>order_items</b>: the products inside each order</li><li><b>reviews</b>, <b>categories</b> and <b>customer_preferences</b></li></ul><p>Why a separate order_items table? One order can hold many products, and one product is in many orders. This table sits in the middle and joins them.</p>`, rem:"Seven linked tables. order_items joins orders and products." },
+ { h:"How we ask it questions: SQL", body:`<p>SQL is the language for asking a database a question. For example, in plain English:</p><p><i>"Add up the money from every paid order, group it by product, and show me the top ten."</i></p><p>We wrote <b>28 of these questions</b>. The database also protects itself: it refuses a rating of 7, it refuses a review from someone who never got the product, and it places an order in an all-or-nothing way (a <b>transaction</b>).</p>`, rem:"SQL = asking questions. 28 queries. The database guards its own rules." },
+ { h:"The one rule behind every revenue number", body:`<p>Not every order is a real sale. An order can be Paid, Shipped, Delivered, Pending, Cancelled or Returned.</p><p>Money only counts when it is <b>Paid, Shipped or Delivered</b>.</p><p>So: <b>1,500</b> orders in total, <b>1,247</b> count, and they bring in <b>GHS 510,593</b>.</p>`, rem:"1,500 orders, 1,247 count, GHS 510,593." },
+ { h:"The four things our brief asks for", body:`<table class="t"><tr><th>Brief says</th><th>In plain words</th><th>One number</th></tr><tr><td>Customer preferences</td><td>The category each customer buys most</td><td>Customer #1: 68% Electronics</td></tr><tr><td>Product popularity</td><td>Which products sell the most</td><td>Ranked by revenue and units</td></tr><tr><td>Purchase frequency</td><td>How often customers order</td><td>88.6% order again; 7.1 orders on average</td></tr><tr><td>Customer segments</td><td>Group customers by behaviour</td><td>VIP: 19 people, 35% of revenue</td></tr></table>`, rem:"Preferences, popularity, frequency, segments. These four are the brief." },
+ { h:"Recommendations in one sentence", body:`<p>For one customer we suggest products in this order:</p><ol><li>from the categories they love</li><li>things often bought together with what they already bought</li><li>the most popular products overall</li></ol><p>We never suggest something they already bought.</p>`, rem:"Favourite category, bought together, popular." },
+ { h:"What the website and the statistics add", body:`<p>The <b>website</b> just shows the database in a friendly way: charts, product and customer lists, and a recommendation page.</p><p>The <b>statistics</b> tell us whether a pattern is real or just luck. Two results to remember:</p><ul><li>Revenue grows about <b>GHS 5,667 every month</b> (the trend is real).</li><li>Customers who order again spend far more. The test says this is not luck.</li></ul><p>Finally, be honest in the presentation: the shop is imaginary and the data is simulated. The method is real.</p>`, rem:"Website shows it. Statistics prove it. Data is simulated, method is real." }
+],
+qs:[
+ { q:"In one sentence, what does our project do?", o:["Sells products online","Stores a shop's orders in a database and answers the owner's questions with SQL, a website and statistics","Predicts the weather","Teaches SQL"], a:1, why:"A database, a website and statistics that answer the owner's four questions.", ref:[0,0] },
+ { q:"Why is there an order_items table?", o:["To store customer names","One order has many products and a product is in many orders, so this table joins them","To store reviews","It is not needed"], a:1, why:"It resolves the many-to-many link between orders and products.", ref:[0,1] },
+ { q:"What is SQL?", o:["A chart library","The language for asking a database questions","A website design tool","A kind of test"], a:1, why:"SQL is how we ask the database questions, like the top ten products by revenue.", ref:[0,2] },
+ { q:"Which orders count as revenue?", o:["All 1,500","Paid, Shipped and Delivered (1,247)","Only Delivered","Pending ones"], a:1, why:"1,247 of the 1,500 orders count. They bring in GHS 510,593.", ref:[0,3] },
+ { q:"Which is NOT one of the four things in our brief?", o:["Customer preferences","Product popularity","Weather forecasting","Customer segments"], a:2, why:"The brief names preferences, popularity, purchase frequency and segments.", ref:[0,4] },
+ { q:"What is the order of our recommendation rules?", o:["Popular, together, category","Favourite category, bought together, popular","Random","Cheapest first"], a:1, why:"Favourite category first, then bought together, then popularity as the fallback.", ref:[0,5] }
+]},
+
+{ id:"problem", title:"The problem and the shop", blurb:"What we built, why, and the one rule behind every revenue number.",
+cards:[
+ { h:"The story", body:`<p>Our project is about an <b>imaginary online shop in Ghana</b>. It sells everyday goods in six categories: Electronics, Fashion, Groceries, Home and Kitchen, Beauty and Personal Care, and Sports and Outdoors.</p><p>The owners keep every order in a database, but they cannot answer simple questions. Who are the best customers? Which products make the money? What should we suggest to someone who comes back? Is the business actually growing?</p><p>We built a <b>MySQL database</b> and an <b>analytics website</b> that answer those questions.</p>`, rem:"The shop is made up. The data is simulated by a program, and we say so openly." },
+ { h:"Why the data is simulated", body:`<p>There is no real shop data available, so a program called <b>generate_data.py</b> creates it: 200 customers, 40 products, 1,500 orders, 3,500 order lines and 800 reviews.</p><p>It uses a fixed <b>seed (277)</b>, so every run makes exactly the same data. That means everyone in the group, and the lecturer, sees identical numbers.</p><p>The generator builds in real patterns (Black Friday and Christmas peaks, growth over the year, customers who stop buying, products bought together). This shows our method can find patterns. On real data the patterns would be discovered, not planted.</p>`, rem:"Say it clearly: simulated data, real method. Never present it as a real business." },
+ { h:"Six questions the system answers", body:`<table class="t"><tr><th>Question</th><th>Where</th></tr><tr><td>How much revenue, and is it growing?</td><td>Overview, Analytics, Statistics</td></tr><tr><td>Which products and categories sell best?</td><td>Products, Analytics</td></tr><tr><td>Who are our customers, who might leave?</td><td>Customers (segments)</td></tr><tr><td>What should we recommend to someone?</td><td>Recommendations</td></tr><tr><td>Which products are bought together?</td><td>Product pop-up, Recommendations</td></tr><tr><td>Which patterns are real, which are chance?</td><td>Statistics (tests)</td></tr></table>`, rem:"Every page of the site exists to answer one of these six questions." },
+ { h:"The revenue rule", body:`<p>An order can be Pending, Paid, Shipped, Delivered, Cancelled or Returned. Money only counts when the order is <b>Paid, Shipped or Delivered</b>.</p><p>Pending, Cancelled and Returned orders are shown separately, never added to revenue.</p><p>Of <b>1,500</b> orders, <b>1,247</b> count. Together they bring in <b>GHS 510,593</b>.</p>`, rem:"1,500 orders in total, 1,247 count as revenue, GHS 510,593." },
+ { h:"Scope decisions", body:`<ul><li>We used <b>Flask and MySQL</b> (not Streamlit), so the database does the real work.</li><li>The website is <b>read-only</b>. Changes to data are done in SQL and demonstrated in operations.sql, so nobody can damage the data from the browser.</li><li>Everything works <b>offline</b>, and all money is shown in Ghana cedi (GHS).</li><li>Bad input gets a clear error (400 for a bad request, 404 for something that does not exist).</li></ul>`, rem:"Read-only on purpose. The next step would be logins and write access." }
+],
+qs:[
+ { q:"Is the shop in our project a real business?", o:["Yes, we got its data","No, it is imaginary and the data is simulated","Yes, but the names were changed","It is real but closed"], a:1, why:"The shop and its data are made up. A program generates the data, which is why we state it openly.", ref:[1,0] },
+ { q:"Which order statuses count towards revenue?", o:["All of them","Paid, Shipped and Delivered","Only Delivered","Pending, Paid and Shipped"], a:1, why:"Only Paid, Shipped and Delivered. Pending, Cancelled and Returned are shown separately.", ref:[1,3] },
+ { q:"How many orders are there, and how many count as revenue?", o:["1,500 and 1,247","1,247 and 1,500","1,500 and 1,500","1,000 and 800"], a:0, why:"1,500 orders in total, of which 1,247 are Paid, Shipped or Delivered.", ref:[1,3] },
+ { q:"What is the total revenue in the dataset?", o:["GHS 51,059","GHS 510,593","GHS 5,105,930","GHS 409"], a:1, why:"GHS 510,593 from the 1,247 eligible orders. (GHS 409 is the average order.)", ref:[1,3] },
+ { q:"Why does the data generator use a fixed seed (277)?", o:["To make it faster","Because MySQL needs a seed","So every run produces exactly the same data","To hide the data"], a:2, why:"A fixed seed makes the random data repeatable, so the whole group and the lecturer see the same numbers.", ref:[1,1] },
+ { q:"Why is the website read-only?", o:["We ran out of time","So nobody can damage the data from the browser; changes are shown in SQL","MySQL cannot write data","The lecturer asked"], a:1, why:"It was a scope decision. Data changes are demonstrated in operations.sql, and write access with logins is listed as future work.", ref:[1,4] }
+]},
+
+{ id:"database", title:"The database design", blurb:"Seven tables, how they connect, and the two deliberate shortcuts.",
+cards:[
+ { h:"The seven tables", body:`<table class="t"><tr><th>Table</th><th>What it holds</th></tr><tr><td>categories</td><td>The six product groups</td></tr><tr><td>customers</td><td>Name, unique email, location, registration date</td></tr><tr><td>products</td><td>Price, stock, and its category</td></tr><tr><td>orders</td><td>One purchase by one customer, status, total</td></tr><tr><td>order_items</td><td>One product line of an order</td></tr><tr><td>reviews</td><td>A 1 to 5 rating of a product by a customer</td></tr><tr><td>customer_preferences</td><td>Share of a customer's purchases per category</td></tr></table>`, rem:"Seven tables. Know the job of each one." },
+ { h:"How they connect", body:`<p>A customer places <b>many orders</b>. An order has <b>1 to 5 lines</b>. A category has many products. These are one-to-many links.</p><p>But an order can contain many products, and a product appears in many orders. That is <b>many-to-many</b>, and a database cannot store it directly.</p><p>The fix is the table <b>order_items</b>. Each row says: this order, this product, this quantity, this price. It sits in the middle and joins the two.</p>`, rem:"order_items resolves the many-to-many between orders and products." },
+ { h:"Keys and rules built into the tables", body:`<ul><li><b>Primary key</b> on every table, so each row is unique.</li><li><b>Foreign keys</b> with ON DELETE RESTRICT: you cannot delete a customer who has orders, so history is never orphaned.</li><li><b>CHECK</b> rules: price above 0, stock not negative, quantity above 0, rating between 1 and 5.</li><li><b>UNIQUE</b>: no duplicate emails, and only one review per customer per product.</li><li><b>ENUM</b> for order status: only the six allowed values.</li><li><b>Indexes</b> on foreign keys and on order date and status, for speed.</li></ul>`, rem:"The database itself refuses bad data. We do not rely only on the website." },
+ { h:"Normalisation: third normal form", body:`<p>Third normal form means every fact is stored <b>once</b>, in the right place. The category of a product is a link to the categories table, not repeated text. Customer details are not copied into orders.</p><p>We made <b>two deliberate exceptions</b>, and we can justify both:</p><ul><li><b>order_items.unit_price</b> copies the price on purpose. It is the price <b>at the time of sale</b>. Six products raised their price in June 2026, and using today's price would falsify history.</li><li><b>orders.total_amount</b> is derived (the sum of the lines) but stored for fast reports. Triggers keep it correct, and a test checks it for all 1,500 orders.</li></ul>`, rem:"Two exceptions to 3NF: price at time of sale, and a stored total kept correct by triggers." },
+ { h:"The data in numbers", body:`<table class="t"><tr><th>Table</th><th>Rows</th></tr><tr><td>categories</td><td>6</td></tr><tr><td>products</td><td>40</td></tr><tr><td>customers</td><td>200</td></tr><tr><td>orders</td><td>1,500</td></tr><tr><td>order_items</td><td>3,500</td></tr><tr><td>reviews</td><td>800</td></tr></table><p>Every order total equals the sum of its lines, and every review comes after a shipped or delivered purchase of that product.</p>`, rem:"6, 40, 200, 1,500, 3,500, 800." }
+],
+qs:[
+ { q:"Which table resolves the many-to-many link between orders and products?", o:["customers","order_items","reviews","categories"], a:1, why:"order_items sits in the middle: each row links one order to one product, with quantity and price.", ref:[2,1] },
+ { q:"Why does order_items store its own unit_price?", o:["It is a mistake we did not fix","To record the price at the time of sale, because prices change","To make the database smaller","Because products have no price"], a:1, why:"Six products raised their price in June 2026. Storing the price at sale time keeps history correct.", ref:[2,3] },
+ { q:"What does ON DELETE RESTRICT do?", o:["Deletes the orders too","Blocks deleting a customer who still has orders","Hides the customer","Does nothing"], a:1, why:"It stops you deleting a row that others depend on, so history cannot be orphaned.", ref:[2,2] },
+ { q:"Which rule stops someone entering a review rating of 7?", o:["PRIMARY KEY","FOREIGN KEY","CHECK (rating between 1 and 5)","INDEX"], a:2, why:"A CHECK constraint limits the allowed values. Rating must be 1 to 5.", ref:[2,2] },
+ { q:"Why is orders.total_amount stored when it can be calculated?", o:["Speed for reporting; triggers keep it correct","The designers forgot it was derived","MySQL requires it","Because lines have no price"], a:0, why:"It is a deliberate exception to 3NF. It makes reports fast, triggers keep it equal to the lines, and a test proves it for all 1,500 orders.", ref:[2,3] },
+ { q:"What does UNIQUE (customer, product) on reviews guarantee?", o:["Each product has one review","Each customer writes only one review per product","Reviews cannot be deleted","Ratings are unique"], a:1, why:"One review per customer per product, so nobody can inflate a rating by reviewing twice.", ref:[2,2] },
+ { q:"How many customers and orders are in the dataset?", o:["40 and 200","200 and 1,500","1,500 and 3,500","6 and 40"], a:1, why:"200 customers and 1,500 orders (with 3,500 order lines).", ref:[2,4] }
+]},
+
+{ id:"sql", title:"SQL and database operations", blurb:"The 28 queries, views, triggers and the stored procedure.",
+cards:[
+ { h:"The 28 queries", body:`<p>The file <b>queries.sql</b> holds 28 documented queries, numbered Q01 to Q28. Together they use every major technique:</p><ul><li><b>Joins</b>: combine tables (inner, left, multi-table, self-join).</li><li><b>GROUP BY and HAVING</b>: summarise, then filter the groups.</li><li><b>Subqueries</b>: a query inside a query.</li><li><b>CTEs</b>: named steps that make long queries readable.</li><li><b>Window functions</b>: RANK, ROW_NUMBER, NTILE, LAG, running totals.</li><li><b>UNION ALL</b>, and <b>EXPLAIN</b> to see how an index is used.</li></ul>`, rem:"28 queries, all run with no errors." },
+ { h:"WHERE versus HAVING, and window functions", body:`<p><b>WHERE</b> filters rows <i>before</i> grouping. <b>HAVING</b> filters groups <i>after</i> grouping, for example "only customers with more than 5 orders".</p><p>A <b>window function</b> does a calculation across related rows <b>without collapsing them</b>. GROUP BY gives one row per group. A window function keeps every row and adds a column, such as the rank of each product by revenue or a running total by month.</p>`, rem:"GROUP BY collapses rows. A window function keeps them and adds a calculation." },
+ { h:"Views and the revenue rule", body:`<p>A <b>view</b> is a saved query that behaves like a table. We made three: <b>v_sales_lines</b>, <b>v_product_performance</b> and <b>v_customer_summary</b>.</p><p>v_sales_lines is the important one. It writes the revenue rule (Paid, Shipped, Delivered) <b>once</b>, so every report uses the same definition and the numbers always agree.</p>`, rem:"Write the rule once in a view, reuse it everywhere." },
+ { h:"Triggers: the database protects itself", body:`<p>A <b>trigger</b> runs automatically when data changes.</p><ul><li>Three triggers on <b>order_items</b> recalculate <b>orders.total_amount</b> on insert, update and delete, so the stored total is always correct.</li><li>One trigger on <b>reviews</b> rejects a review if the customer never received the product. The error code is <b>1644</b>.</li></ul>`, rem:"Review of a product you never received? The trigger rejects it with error 1644." },
+ { h:"The stored procedure and transactions", body:`<p><b>sp_place_order</b> places an order safely, as one <b>transaction</b>: lock the product row, check there is enough stock, create the order and its line, reduce the stock. If anything fails, it <b>rolls back</b> and nothing changes.</p><p>A transaction means <b>all steps succeed, or none do</b>. That stops half-finished orders and negative stock. A second procedure, <b>sp_monthly_revenue</b>, reports revenue by month.</p>`, rem:"Transaction: all or nothing." },
+ { h:"Safety and checks", body:`<ul><li>The website only uses <b>parameterised queries</b>, so user input is never glued into SQL. This blocks SQL injection.</li><li>Sort fields and filters are checked against allow-lists.</li><li>A read-only SELECT account for the website is documented.</li><li>Queries <b>Q26 and Q27</b> are data-quality checks. If the data is healthy they return <b>0 rows</b>.</li></ul>`, rem:"Zero rows from Q26 and Q27 means the data is clean." }
+],
+qs:[
+ { q:"What is the difference between WHERE and HAVING?", o:["No difference","WHERE filters rows before grouping; HAVING filters groups after","HAVING is faster","WHERE only works on text"], a:1, why:"WHERE acts on individual rows first. HAVING acts on the grouped results.", ref:[3,1] },
+ { q:"How is a window function different from GROUP BY?", o:["It keeps every row and adds a calculation","It deletes duplicate rows","It sorts the table forever","It only works on views"], a:0, why:"GROUP BY collapses rows into one per group. A window function keeps each row, for example adding a rank beside it.", ref:[3,1] },
+ { q:"Where is the revenue rule (Paid, Shipped, Delivered) written once?", o:["In every query by hand","In the view v_sales_lines","In the website's JavaScript","In the ERD"], a:1, why:"v_sales_lines holds the rule, so every report uses the same definition.", ref:[3,2] },
+ { q:"What happens when a review is inserted for a product the customer never received?", o:["It is saved","The trigger rejects it with error 1644","The product is deleted","The order is cancelled"], a:1, why:"The trigger on reviews checks the customer's orders and raises an error if they never received it.", ref:[3,3] },
+ { q:"Why does sp_place_order use a transaction?", o:["To make it look professional","So all steps succeed or none do (rollback on error)","To speed up the query","To hide the data"], a:1, why:"A transaction prevents half-finished orders and wrong stock levels. On any error, everything is rolled back.", ref:[3,4] },
+ { q:"If the data is healthy, how many rows do Q26 and Q27 return?", o:["28","200","0","1,500"], a:2, why:"They are data-quality checks that look for problems. Zero rows means no problems found.", ref:[3,5] },
+ { q:"Why does the website use parameterised queries?", o:["They run faster","To stop SQL injection from user input","MySQL requires it","To save memory"], a:1, why:"User input is passed as a value, never glued into the SQL text, so it cannot change the query.", ref:[3,5] },
+ { q:"What does a CTE do?", o:["Gives a long query named, readable steps","Deletes old rows","Creates a new database","Encrypts passwords"], a:0, why:"A CTE is a named temporary result that makes complicated queries easier to read.", ref:[3,0] }
+]},
+
+{ id:"website", title:"The website and recommendations", blurb:"The seven pages, customer segments and how we recommend products.",
+cards:[
+ { h:"How the site works", body:`<p><b>Flask</b> (Python) serves the pages and a JSON API. The API asks <b>MySQL</b> for data. The browser draws it.</p><p>The seven pages: <b>Overview, Products, Customers, Orders, Analytics, Statistics, Recommendations</b>.</p><p>Charts are drawn by our own code as SVG, with <b>no internet or outside library needed</b>, so the demo works offline.</p>`, rem:"Seven pages. Works offline because the charts are our own SVG." },
+ { h:"Lists, search and pop-ups", body:`<p>Products, Customers and Orders all have <b>search, filters, sorting and paging</b> (25 rows per page). The <b>Export CSV</b> button downloads the whole filtered result, not just one page.</p><p>Click any row for a <b>pop-up</b>: a product shows its rating breakdown, what is bought with it and its reviews. A customer shows segment, tastes, recommendations and orders. An order shows its lines.</p>`, rem:"25 per page. CSV exports everything matching the filter." },
+ { h:"Customer segments", body:`<p>Every customer gets one segment from written rules, checked in this order:</p><table class="t"><tr><th>Segment</th><th>Rule</th><th>Count</th></tr><tr><td>Inactive</td><td>No eligible order in the last 90 days of data</td><td>63</td></tr><tr><td>New</td><td>Registered or first bought in the last 30 days</td><td>10</td></tr><tr><td>VIP</td><td>At least 5 orders and top 10% by spending</td><td>19</td></tr><tr><td>Regular</td><td>3 or more orders</td><td>91</td></tr><tr><td>Occasional</td><td>Everyone else</td><td>17</td></tr></table><p>The 19 VIPs bring in GHS 178,040, which is <b>35% of revenue</b>.</p>`, rem:"Regular is the biggest group (91). VIPs are few (19) but give 35% of revenue." },
+ { h:"How we recommend products", body:`<p>For a chosen customer, three rules run in order until we have enough suggestions:</p><ol><li><b>Favourite category</b>: best sellers in categories they buy most, in stock and not already bought.</li><li><b>Bought together</b>: products often bought with what they already bought.</li><li><b>Popularity</b>: the most popular in-stock products.</li></ol><p>Popularity score = 0.5 x units sold + 0.3 x rating/5 + 0.2 x number of reviews (each scaled to 0 to 1). A test confirms we <b>never recommend something already bought</b>.</p>`, rem:"Order: favourite category, then bought together, then popularity." },
+ { h:"How we know it works", body:`<p>We wrote <b>22 automated tests</b>: 10 test business rules without a database (every segment boundary, popularity score) and 12 test the real MySQL and API.</p><p>They check things like: order totals equal the line sums, revenue by month, by category and on the dashboard agree to the cent, bad input returns 400, missing records return 404, and recommendations never repeat bought items.</p>`, rem:"22 tests, all passing." }
+],
+qs:[
+ { q:"Which customer segment is the largest?", o:["VIP","Inactive","Regular","New"], a:2, why:"Regular has 91 customers (45.5%). Inactive has 63, VIP 19, Occasional 17, New 10.", ref:[4,2] },
+ { q:"A customer has not bought anything for 120 days (at the end of the data). Which segment?", o:["VIP","Regular","New","Inactive"], a:3, why:"Inactive means no eligible order in the last 90 days of data, and that rule is checked first.", ref:[4,2] },
+ { q:"What is the order of recommendation rules?", o:["Popularity, bought together, category","Favourite category, bought together, popularity","Bought together, popularity, category","Random"], a:1, why:"First favourite category, then bought together, then popularity as the last fallback.", ref:[4,3] },
+ { q:"Can the system recommend a product the customer already bought?", o:["Yes, often","No, a test confirms it never does","Only for VIPs","Only in Electronics"], a:1, why:"Already-purchased products are excluded, and an automated test checks it.", ref:[4,3] },
+ { q:"Why do the charts work with no internet?", o:["They are screenshots","They are drawn by our own code as SVG, with no outside library","The browser caches everything","They do not work offline"], a:1, why:"We wrote the chart code ourselves, so nothing needs to be downloaded.", ref:[4,0] },
+ { q:"How many automated tests do we have?", o:["10","12","22","28"], a:2, why:"22 tests: 10 on business rules and 12 on the real database and API.", ref:[4,4] },
+ { q:"What share of revenue do the 19 VIP customers generate?", o:["5%","19%","35%","90%"], a:2, why:"The 19 VIPs bring in GHS 178,040, which is 35% of revenue.", ref:[4,2] }
+]},
+
+{ id:"stats", title:"The statistics", blurb:"Mean, trend, correlation and p-values, in plain words.",
+cards:[
+ { h:"Mean versus median", body:`<p>Across the 1,247 revenue orders the <b>mean is GHS 409.46</b> and the <b>median is GHS 345</b>.</p><p>The mean is higher than the median, and the <b>skewness is 1.30</b> (positive). This means a few very large baskets pull the average up. So the <b>median is the better "typical order"</b>.</p><p>The 95% confidence interval for the mean is GHS 393.61 to 425.31: we are 95% sure the true average lies in that range.</p>`, rem:"Mean above median means a few big orders. Use the median for 'typical'." },
+ { h:"Trend and forecast (regression)", body:`<p>We fitted a straight line to monthly revenue. It rises about <b>GHS 5,667 per month</b>. <b>R-squared is 0.95</b>, meaning time explains 95% of the month-to-month change. The p-value is below 0.0001, so the trend is real, not luck.</p><p>The forecast for November 2026 is about <b>GHS 79,385</b> (range 69,718 to 89,053).</p><p><b>Limit:</b> a straight line ignores seasonality, because one year of data cannot show a yearly pattern.</p>`, rem:"+GHS 5,667 a month, R-squared 0.95, forecast about GHS 79k. Straight-line model." },
+ { h:"Correlation", body:`<p>Correlation <b>r</b> runs from -1 to +1. Near +1 means they rise together; near 0 means no link.</p><table class="t"><tr><th>Pair</th><th>r</th><th>Real?</th></tr><tr><td>Reviews vs units sold</td><td>0.86</td><td>Yes, p below 0.0001</td></tr><tr><td>Price vs units sold</td><td>-0.25</td><td>No, p = 0.11</td></tr><tr><td>Rating vs units sold</td><td>0.15</td><td>No, p = 0.37</td></tr></table><p>Popular products have more buyers, so more reviews. That is <b>association, not cause</b>: reviews do not by themselves create sales.</p>`, rem:"Reviews and sales: r = 0.86. Correlation is not causation." },
+ { h:"p-values and hypothesis tests", body:`<p>Each test starts with a "nothing is going on" assumption (the <b>null hypothesis</b>). The <b>p-value</b> says how surprising our data would be if that were true. If <b>p is below 0.05</b>, we reject the assumption.</p><table class="t"><tr><th>Question</th><th>p</th><th>Result</th></tr><tr><td>Weekend vs weekday order value</td><td>0.71</td><td>No difference found</td></tr><tr><td>Ratings differ by category</td><td>0.17</td><td>No difference found</td></tr><tr><td>Repeat vs one-time customer spending</td><td>below 0.0001</td><td>Repeat customers spend far more</td></tr><tr><td>Cancel rate depends on location</td><td>0.48</td><td>No link found</td></tr></table><p>For spending we used <b>Mann-Whitney</b>, because spending is heavily skewed and a t-test assumes a bell shape. We also note that with four tests, one false alarm is possible, so we rely only on the very strong result.</p>`, rem:"p below 0.05 means reject. Only repeat-customer spending was a strong result." }
+],
+qs:[
+ { q:"The mean order (GHS 409) is higher than the median (GHS 345). What does that tell us?", o:["The data has errors","A few very large orders pull the average up","Most orders are above 409","Nothing"], a:1, why:"Positive skew: a few big baskets raise the mean. The median is the better 'typical order'.", ref:[5,0] },
+ { q:"R-squared is 0.95 for the revenue trend. What does it mean?", o:["95% of orders are paid","Time explains 95% of the change in monthly revenue","Revenue will grow 95%","The forecast is 95% wrong"], a:1, why:"R-squared is the share of variation explained by the model. Here, time explains 95% of it.", ref:[5,1] },
+ { q:"Weekend vs weekday order value gave p = 0.71. What is the decision?", o:["Weekends are much higher","Fail to reject: no evidence of a difference","Reject the null","The test failed to run"], a:1, why:"p is far above 0.05, so we cannot say there is a difference. GHS 414 vs 407 is just chance.", ref:[5,3] },
+ { q:"Why did we use Mann-Whitney for customer spending?", o:["It is the newest test","Spending is heavily skewed, so a t-test's bell-shape assumption fails","It gives smaller p-values","The lecturer asked"], a:1, why:"Mann-Whitney does not assume a bell curve, so it suits skewed spending.", ref:[5,3] },
+ { q:"Reviews and units sold have r = 0.86. Do reviews cause the sales?", o:["Yes, clearly","No, it is an association: popular products simply attract more buyers who can review","Only for Electronics","Yes, because p is small"], a:1, why:"Correlation is not causation. Products that sell more have more people who can write reviews.", ref:[5,2] },
+ { q:"Price vs units sold: r = -0.25, p = 0.11. Is the link significant?", o:["Yes","No, p is above 0.05","Only for cheap products","Yes, because r is negative"], a:1, why:"p = 0.11 is above 0.05, so we cannot rule out that it is chance.", ref:[5,2] }
+]}
+];
+
+/* Questions a lecturer is likely to ask (final round only) */
+const LECTURER = [
+ { q:"The lecturer asks: is your data real?", o:["Yes, from a real shop","No. It is simulated with a fixed seed, so our findings describe the method, not a real business","Partly real","We cannot say"], a:1, why:"Honesty wins marks. Say it is simulated, repeatable, and that planted effects (like product pairs) show the method can find patterns.", ref:[1,1] },
+ { q:"Why does your forecast ignore seasonality?", o:["We forgot","One year of data cannot estimate a yearly pattern, and we state it as a limitation","Seasonality does not exist","Regression cannot be used"], a:1, why:"You need more than one full year to measure seasonality. A seasonal model is our next step.", ref:[5,1] },
+ { q:"How do you know your numbers are correct?", o:["We trust the code","Tests check order totals equal line sums for all 1,500 orders, and revenue by month, category and dashboard agree to the cent","We checked one order by hand","We did not check"], a:1, why:"23 automated tests, plus the data-quality queries Q26 and Q27 returning 0 rows.", ref:[4,4] },
+ { q:"You ran four hypothesis tests. Why only trust one?", o:["The others were wrong","With four tests at 5%, a false alarm is possible, so we rely on the very strong result (p below 0.0001)","Tests cannot be combined","The others had no data"], a:1, why:"More tests means more chance of a false positive. Repeat vs one-time spending is strong enough to trust.", ref:[5,3] },
+ { q:"What would you improve next?", o:["Nothing","Logins with write access, a seasonal forecast, and learned recommendations once real data exists","Change the colours","Delete the tests"], a:1, why:"These are the limits we listed: read-only site, straight-line forecast, rule-based recommendations.", ref:[1,4] },
+ { q:"How are customer segments decided?", o:["By the database automatically","By written rules with fixed thresholds chosen by the team (90 days, 30 days, 5 orders, top 10%)","By machine learning","By the customer"], a:1, why:"They are rule-based, and we say the thresholds were chosen by us.", ref:[4,2] }
+];
+
+/* ============ STATE ============ */
+const KEY = "g8-study-v1";
+// Progress is saved in the browser when allowed; if storage is blocked the quiz still works for this visit.
+const store = { get(){ try { return localStorage.getItem(KEY); } catch (e) { return null; } }, set(v){ try { localStorage.setItem(KEY, v); } catch (e) {} } };
+let save = {}; try { save = JSON.parse(store.get() || "{}"); } catch (e) { save = {}; }
+save.topics = save.topics || {}; save.xp = save.xp || 0;
+const persist = () => store.set(JSON.stringify(save));
+const app = document.getElementById("app");
+let S = { view:"home" };
+
+const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pct = (n, t) => (t ? Math.round(100 * n / t) : 0);
+const passedCount = () => TOPICS.filter((t) => save.topics[t.id]?.passed).length;
+
+/* ============ VIEWS ============ */
+function home() {
+  const done = passedCount();
+  const overall = pct(done, TOPICS.length);
+  app.innerHTML = `
+  <div class="top"><span class="brand">Group 8 study guide</span><span>Points: <b>${save.xp}</b></span></div>
+  <h1>Learn the project, then prove it</h1>
+  <p class="lead">Start with topic 1, a plain-English story of the whole project. For every topic: read the lesson cards first, then take the quiz. Pass with 80% or more. When all topics are passed, try the final round with the lecturer's likely questions.</p>
+  <div class="overall"><div class="row"><span>Topics passed: <b>${done} of ${TOPICS.length}</b></span><span>${overall}%</span></div><div class="bar"><i style="width:${overall}%"></i></div></div>
+  <div class="topics">
+  ${TOPICS.map((t, i) => { const r = save.topics[t.id]; return `
+   <div class="topic"><div><h2>${i + 1}. ${t.title}${r?.passed ? '<span class="tag pass">Passed</span>' : '<span class="tag todo">Not passed yet</span>'}</h2><p>${t.blurb}</p><div class="meta">${t.cards.length} lesson cards, ${t.qs.length} questions${r ? `, best score ${r.best} of ${r.total}` : ""}</div></div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap"><button data-a="learn" data-t="${i}">Learn</button><button class="ghost" data-a="quiz" data-t="${i}">Quiz</button></div></div>`; }).join("")}
+   <div class="topic"><div><h2>Final round${save.final ? `<span class="tag ${save.final.best / save.final.total >= .8 ? "pass" : "todo"}">Best ${save.final.best} of ${save.final.total}</span>` : ""}</h2><p>15 mixed questions, including what the lecturer is likely to ask.</p></div><div><button data-a="final">Start final round</button></div></div>
+  </div>
+  <p style="margin-top:28px;font-size:16px;color:var(--muted)">Progress is saved in this browser only. <a href="#" data-a="reset" style="color:var(--accent-hover)">Reset progress</a></p>`;
+}
+
+function learn() {
+  const t = TOPICS[S.t], c = t.cards[S.c], last = S.c === t.cards.length - 1;
+  app.innerHTML = `
+  <div class="top"><button class="ghost" data-a="home" style="height:42px;font-size:16px">Back to topics</button><span>${t.title}</span></div>
+  <div class="panel lesson">
+   <div class="card-step"><span>Lesson card ${S.c + 1} of ${t.cards.length}</span><span style="flex:1;max-width:220px;align-self:center" class="bar"><i style="width:${pct(S.c + 1, t.cards.length)}%"></i></span></div>
+   <h2>${c.h}</h2>${c.body}
+   <div class="remember"><b>Remember</b>${c.rem}</div>
+   <div class="nav"><button class="ghost" data-a="prev" ${S.c === 0 ? "disabled" : ""}>Previous</button>
+   <span style="display:flex;gap:10px;flex-wrap:wrap">${S.returnTo ? `<button class="${last ? "" : "ghost"}" data-a="quiz" data-t="${S.t}">Back to the question</button>` : ""}${last ? (S.returnTo ? "" : `<button data-a="quiz" data-t="${S.t}">Take the quiz</button>`) : `<button data-a="next">Next card</button>`}</span></div>
+  </div>`;
+  window.scrollTo(0, 0);
+}
+
+function startQuiz(questions, mode, topicIdx) {
+  S = { view:"quiz", mode, t:topicIdx, qs: shuffle(questions).map((q) => ({ ...q, order: shuffle([0, 1, 2, 3]) })), i:0, score:0, streak:0, picked:null, missed:[] };
+}
+
+function quiz() {
+  const q = S.qs[S.i], total = S.qs.length;
+  const letters = ["A", "B", "C", "D"];
+  const title = S.mode === "final" ? "Final round" : TOPICS[S.t].title;
+  app.innerHTML = `
+  <div class="top"><button class="ghost" data-a="home" style="height:42px;font-size:16px">Leave quiz</button><span>${title} | Score <b>${S.score}</b>${S.streak >= 2 ? ` | ${S.streak} in a row` : ""}</span></div>
+  <div class="bar" style="margin-bottom:22px"><i style="width:${pct(S.i + (S.picked !== null ? 1 : 0), total)}%"></i></div>
+  <div class="panel q"><p style="font-size:16px;color:var(--muted);margin-bottom:10px">Question ${S.i + 1} of ${total}</p><h2>${q.q}</h2>
+  <div class="opts">${q.order.map((oi, k) => {
+    let cls = "opt";
+    if (S.picked !== null) { if (oi === q.a) cls += " right"; else if (oi === S.picked) cls += " wrong"; }
+    const lab = S.picked !== null ? (oi === q.a ? "Correct answer" : oi === S.picked ? "Your answer" : "") : "";
+    return `<button class="${cls}" data-a="pick" data-o="${oi}" ${S.picked !== null ? "disabled" : ""}>${lab ? `<span class="lab">${lab}</span>` : ""}${letters[k]}. ${q.o[oi]}</button>`; }).join("")}</div>
+  ${S.picked !== null ? `<div class="why ${S.picked === q.a ? "good" : "bad"}"><b>${S.picked === q.a ? "Correct." : "Not quite."}</b> ${q.why}</div>
+   <div class="actions">${S.picked !== q.a ? `<button class="ghost" data-a="review">Read the lesson card</button>` : ""}<button data-a="nextq">${S.i + 1 === total ? "See my score" : "Next question"}</button></div>` : ""}
+  </div>`;
+  window.scrollTo(0, 0);
+}
+
+function result() {
+  const total = S.qs.length, ok = pct(S.score, total) >= 80;
+  const isFinal = S.mode === "final";
+  const rec = isFinal ? (save.final = save.final || { best:0, total }) : (save.topics[TOPICS[S.t].id] = save.topics[TOPICS[S.t].id] || { best:0, total, passed:false });
+  rec.total = total; if (S.score > rec.best) rec.best = S.score; if (!isFinal && ok) rec.passed = true;
+  save.xp += S.score * 10; persist();
+  app.innerHTML = `
+  <div class="top"><span class="brand">${isFinal ? "Final round" : TOPICS[S.t].title}</span><span>Points: <b>${save.xp}</b></span></div>
+  <div class="panel"><p style="color:var(--muted);font-size:17px">Your score</p><div class="scorebig">${S.score} of ${total}</div>
+  <p style="font-size:20px">${ok ? (isFinal ? "Strong. You are ready to answer questions." : "Topic passed. Move on to the next one.") : "Almost. Pass mark is 80%. Read the cards for what you missed and try again."}</p>
+  ${S.missed.length ? `<h3 style="margin-top:24px;font-size:22px">What to revise</h3><div class="miss">${S.missed.map((m) => `<div><span>${m.q}</span><button class="ghost" data-a="gocard" data-r="${m.ref.join(",")}">Open card</button></div>`).join("")}</div>` : ""}
+  <div class="actions"><button data-a="${isFinal ? "final" : "quiz"}" data-t="${S.t}">Try again</button><button class="ghost" data-a="home">Back to topics</button></div></div>`;
+  window.scrollTo(0, 0);
+}
+
+/* ============ EVENTS ============ */
+app.addEventListener("click", (e) => {
+  const el = e.target.closest("[data-a]"); if (!el) return;
+  e.preventDefault();
+  const a = el.dataset.a, t = el.dataset.t !== undefined ? Number(el.dataset.t) : S.t;
+  if (a === "home") { S = { view:"home" }; home(); }
+  else if (a === "learn") { S = { view:"learn", t, c:0 }; learn(); }
+  else if (a === "next") { S.c++; learn(); }
+  else if (a === "prev") { S.c--; learn(); }
+  else if (a === "quiz") {
+    if (S.returnTo) { S = S.returnTo; quiz(); } else { startQuiz(TOPICS[t].qs, "topic", t); quiz(); }
+  }
+  else if (a === "final") {
+    const others = shuffle(TOPICS.flatMap((tp) => tp.qs)).slice(0, 9);
+    startQuiz(others.concat(LECTURER), "final", 0); quiz();
+  }
+  else if (a === "pick") {
+    const q = S.qs[S.i]; S.picked = Number(el.dataset.o);
+    if (S.picked === q.a) { S.score++; S.streak++; } else { S.streak = 0; S.missed.push(q); }
+    quiz();
+  }
+  else if (a === "nextq") { S.i++; S.picked = null; if (S.i >= S.qs.length) result(); else quiz(); }
+  else if (a === "review") { goCard(S.qs[S.i].ref, S); }
+  else if (a === "gocard") { goCard(el.dataset.r.split(",").map(Number), null); }
+  else if (a === "reset") { if (confirm("Erase all saved progress in this browser?")) { save = { topics:{}, xp:0 }; persist(); home(); } }
+});
+function goCard(ref, back) { const keep = back ? { ...back } : null; S = { view:"learn", t:ref[0], c:ref[1], returnTo:keep }; learn(); }
+
+home();
+</script>
+</body>
+</html>

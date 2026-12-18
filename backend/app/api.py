@@ -138,14 +138,40 @@ def product_detail(product_id):
     return jsonify(product)
 
 
+def page_args(default_per_page=25, max_per_page=500):
+    """Read ?page= and ?per_page= safely. Returns (page, per_page, error_response)."""
+    page = request.args.get("page", "1")
+    per_page = request.args.get("per_page", str(default_per_page))
+    if not page.isdigit() or int(page) < 1:
+        return None, None, (jsonify({"error": "page must be a positive whole number."}), 400)
+    if not per_page.isdigit() or not 1 <= int(per_page) <= max_per_page:
+        return None, None, (jsonify({"error": f"per_page must be from 1 to {max_per_page}."}), 400)
+    return int(page), int(per_page), None
+
+
+def with_total(rows, total):
+    response = jsonify(rows)
+    response.headers["X-Total-Count"] = str(total)
+    response.headers["Access-Control-Expose-Headers"] = "X-Total-Count"
+    return response
+
+
 @api.get("/customers")
 def customers():
     clauses = []
     params = []
     segment = request.args.get("segment")
-    if segment:
-        if segment not in {"VIP", "Regular", "New", "Occasional", "Inactive"}:
-            return jsonify({"error": "Unknown customer segment."}), 400
+    if segment and segment not in {"VIP", "Regular", "New", "Occasional", "Inactive"}:
+        return jsonify({"error": "Unknown customer segment."}), 400
+    sort_by = request.args.get("sort_by", "name")
+    sort_keys = {"name": lambda r: (r["last_name"], r["first_name"]),
+                 "spending": lambda r: -float(r["spending"]),
+                 "orders": lambda r: -r["order_count"]}
+    if sort_by not in sort_keys:
+        return jsonify({"error": "sort_by must be name, spending or orders."}), 400
+    page, per_page, error = page_args()
+    if error:
+        return error
     metrics = {row["customer_id"]: row for row in all_customer_metrics()}
     location = request.args.get("location", "").strip()
     if location:
@@ -156,20 +182,30 @@ def customers():
         clauses.append("(c.first_name LIKE %s OR c.last_name LIKE %s OR c.email LIKE %s)")
         params.extend([f"%{search}%"] * 3)
     where = " WHERE " + " AND ".join(clauses) if clauses else ""
-    customers = fetch_all(
+    rows = fetch_all(
         """SELECT c.customer_id AS id, c.first_name, c.last_name, c.email,
                   c.location, c.registration_date,
                   COUNT(DISTINCT o.order_id) AS order_count,
                   COALESCE(SUM(CASE WHEN o.order_status IN ('Paid','Shipped','Delivered')
                                     THEN o.total_amount ELSE 0 END), 0) AS spending
            FROM customers c LEFT JOIN orders o USING (customer_id)""" + where +
-        " GROUP BY c.customer_id ORDER BY c.last_name, c.first_name LIMIT 100", params
+        " GROUP BY c.customer_id", params
     )
-    if segment:
-        customers = [row for row in customers if metrics.get(row["id"], {}).get("segment") == segment]
-    for row in customers:
+    for row in rows:
         row["segment"] = metrics.get(row["id"], {}).get("segment", "Inactive")
-    return jsonify(customers)
+    if segment:
+        rows = [row for row in rows if row["segment"] == segment]
+    rows.sort(key=sort_keys[sort_by])
+    total = len(rows)
+    start = (page - 1) * per_page
+    return with_total(rows[start:start + per_page], total)
+
+
+@api.get("/locations")
+def locations():
+    return jsonify(fetch_all(
+        """SELECT location, COUNT(*) AS customers FROM customers
+           WHERE location IS NOT NULL GROUP BY location ORDER BY location"""))
 
 
 @api.get("/customers/<customer_id>")
@@ -237,20 +273,23 @@ def orders():
             params.append(value)
     if request.args.get("from") and request.args.get("to") and request.args["from"] > request.args["to"]:
         return jsonify({"error": "from must be on or before to."}), 400
-    page = request.args.get("page", "1")
-    if not page.isdigit() or int(page) < 1:
-        return jsonify({"error": "page must be a positive whole number."}), 400
+    page, per_page, error = page_args(default_per_page=100, max_per_page=200)
+    if error:
+        return error
     where = " WHERE " + " AND ".join(clauses) if clauses else ""
-    params.append((int(page) - 1) * 100)
-    return jsonify(fetch_all(
+    total = fetch_one(
+        "SELECT COUNT(*) AS n FROM orders o JOIN customers c USING (customer_id)" + where, params
+    )["n"]
+    params.extend([per_page, (page - 1) * per_page])
+    return with_total(fetch_all(
         """SELECT o.order_id AS id, o.order_date, o.order_status, o.total_amount,
                   CONCAT(c.first_name, ' ', c.last_name) AS customer,
                   COUNT(oi.order_item_id) AS item_count
            FROM orders o JOIN customers c USING (customer_id)
            LEFT JOIN order_items oi USING (order_id)""" + where +
-        " GROUP BY o.order_id ORDER BY o.order_date DESC, o.order_id DESC LIMIT 100 OFFSET %s",
+        " GROUP BY o.order_id ORDER BY o.order_date DESC, o.order_id DESC LIMIT %s OFFSET %s",
         params,
-    ))
+    ), total)
 
 
 @api.get("/orders/<order_id>")

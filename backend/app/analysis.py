@@ -155,10 +155,13 @@ def recommendations(customer_id):
         )
         for candidate in candidates:
             if candidate["id"] not in excluded:
-                candidate.pop("units_sold", None)
-                candidate.pop("average_rating", None)
+                share = round(float(pref["preference_score"]) * 100)
+                units = int(candidate.pop("units_sold", 0) or 0)
+                rating = float(candidate.pop("average_rating", 0) or 0)
                 candidate.pop("review_count", None)
-                candidate.update(recommendation_type="category_preference", reason="Based on categories in this customer's purchase history.")
+                why = f"{share}% of this customer's purchases are {candidate['category']}; {units} units sold"
+                why += f", rated {rating:.1f}/5." if rating else "."
+                candidate.update(recommendation_type="category_preference", reason=why)
                 recs.append(candidate)
                 excluded.add(candidate["id"])
                 if len(recs) == limit:

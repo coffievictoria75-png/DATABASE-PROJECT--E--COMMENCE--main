@@ -14,14 +14,14 @@ def home():
 
 @pages.get("/assets/<path:filename>")
 def assets(filename):
-    if filename not in {"styles.css", "app.js"}:
+    if filename not in {"styles.css", "app.js", "charts.js", "stats.js"}:
         abort(404)
     return send_from_directory(FRONTEND_DIR / "assets", filename)
 
 
 @pages.get("/<path:page>")
 def page(page):
-    allowed = {"customers", "products", "orders", "analytics", "recommendations"}
+    allowed = {"customers", "products", "orders", "analytics", "statistics", "recommendations"}
     if page not in allowed:
         abort(404)
     return send_from_directory(FRONTEND_DIR, "index.html")

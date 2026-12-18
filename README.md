@@ -1,28 +1,42 @@
 # E-commerce Analytics
 
-This project is a Flask web application with a MySQL database. Flask serves the frontend and the JSON API from the same local server.
+A Flask web application backed by a MySQL database. Flask serves the browser dashboard and a read-only JSON API from the same local server.
+
+* **Database:** 7 tables, constraints, views, triggers, stored procedures (`backend/db`).
+* **Data:** 200 customers, 40 products, 1,500 orders, 3,500 order lines and 800 reviews over 12 months (simulated, reproducible).
+* **Analytics:** revenue, rankings, segments, recommendations, and a statistics page (regression and forecast, correlation, hypothesis tests).
+* **Site pages:** Overview, Products, Customers, Orders, Analytics, Statistics, Recommendations.
+
+Documentation: [`docs/TECHNICAL_REPORT.md`](docs/TECHNICAL_REPORT.md) · [`docs/MARKING_MAP.md`](docs/MARKING_MAP.md) · [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md)
 
 ## Requirements
 
 - Python 3.10 or newer
-- MySQL Server 8.0 or newer, running locally or reachable over the network
-- MySQL command-line client (optional if you use MySQL Workbench)
+- MySQL Server 8.0 or newer (window functions and CHECK constraints need 8.0)
+- MySQL command-line client (or MySQL Workbench)
 
-## Set up MySQL
+## 1. Build the database
 
-1. Start MySQL Server.
-2. From the project root, create the database and tables by running the schema in MySQL Workbench, or from Command Prompt:
+From the project root, in Command Prompt (the `<` redirect does not work in PowerShell; use `cmd /c "..."` there). Enter your MySQL password when asked.
 
-   ```cmd
-   mysql -u root -p < backend\db\schema.sql
-   ```
+```cmd
+mysql -u root -p < backend\db\schema.sql
+mysql -u root -p ecommerce_analytics < backend\db\data.sql
+mysql -u root -p ecommerce_analytics < backend\db\operations.sql
+```
 
-   Enter your MySQL password when prompted. The schema creates the `ecommerce_analytics` database and its tables.
-3. The application expects a MySQL account with permission to read the database. You can use an existing account or create a dedicated one in MySQL Workbench or the MySQL client.
+| File | What it does |
+|---|---|
+| `schema.sql` | Creates the `ecommerce_analytics` database and 7 tables (run once on a new server; it stops with "already exists" if the database is there). |
+| `data.sql` | Loads the full simulated dataset. It empties the tables first, so it is safe to re-run. |
+| `operations.sql` | Adds views, triggers, stored procedures and an index; runs CRUD demos that leave the data unchanged. Safe to re-run. |
+| `queries.sql` | 28 showcase queries. Run any time: `mysql -u root -p ecommerce_analytics < backend\db\queries.sql` |
+| `data_small.sql` | Tiny hand-checkable sample (5 customers, 11 orders) for classroom walk-throughs. Load it instead of `data.sql`. |
+| `generate_data.py` | Writes `data.sql`. `python backend/db/generate_data.py --seed 7` creates a different reproducible dataset. |
 
-## Configure the connection
+## 2. Configure the connection
 
-Create a file named `backend/.env` with your own connection details:
+Create `backend/.env` (it is git-ignored; never commit it) from the template:
 
 ```dotenv
 DB_HOST=127.0.0.1
@@ -32,9 +46,9 @@ DB_USER=your_mysql_username
 DB_PASSWORD=your_mysql_password
 ```
 
-For a remote MySQL server, set `DB_HOST` to that server's hostname or IP address, and make sure its network/firewall settings allow your computer to connect. Keep your real password private; do not commit `backend/.env` to source control.
+The website only reads data, so for real use create a read-only account (see the end of `operations.sql`) rather than using `root`.
 
-## Install and run
+## 3. Install and run
 
 In PowerShell, from the project root:
 
@@ -45,16 +59,43 @@ python -m pip install -r backend\requirements.txt
 python backend\run.py
 ```
 
-If PowerShell blocks virtual-environment activation, run `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` in that terminal, then activate again. On systems without the `py` launcher, use `python -m venv .venv`.
+Open <http://127.0.0.1:5000>. Stop with `Ctrl+C`. If PowerShell blocks activation, run `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` first.
 
-Open <http://127.0.0.1:5000> in your browser. Stop the server with `Ctrl+C`.
+## 4. Run the tests
 
-## Data
-
-The schema starts with empty tables. `backend/db/data.sql` contains optional sample data; run it after `schema.sql` if you want sample records. You can import it in MySQL Workbench, or from Command Prompt:
-
-```cmd
-mysql -u root -p ecommerce_analytics < backend\db\data.sql
+```powershell
+python -m unittest discover -s backend\tests -v
 ```
 
-Use the same MySQL username in the command that has permission to insert data. If you have not loaded data, the app can still run but its pages will have no records to display.
+22 tests: business rules (no database) and integration tests against the loaded database (skipped if MySQL is unreachable).
+
+## API overview (all GET, read-only)
+
+| Endpoint | Purpose |
+|---|---|
+| `/api/dashboard`, `/api/dashboard/charts` | KPIs and chart data, optional `from` / `to` dates |
+| `/api/products`, `/api/products/<id>` | Search, filter by category/stock, sort; detail with ratings and reviews |
+| `/api/customers`, `/api/customers/<id>` | Search, `segment`, `sort_by`, `page`, `per_page`; detail with preferences |
+| `/api/orders`, `/api/orders/<id>` | Filter by `status`, dates, search; paging; line items |
+| `/api/analysis/revenue` | Revenue by month, category, product or customer |
+| `/api/analysis/products`, `/segments`, `/customers`, `/together` | Rankings, segments, repeat customers, products bought together |
+| `/api/recommendations/<customer_id>` | Explained recommendations |
+| `/api/stats/descriptive`, `/trend`, `/correlation`, `/hypothesis` | Statistical analysis |
+
+List endpoints return the total row count in the `X-Total-Count` header. Invalid input returns `400` with `{"error": "..."}`; unknown ids return `404`; a database outage returns `503`.
+
+## Business rules
+
+* **Revenue** counts orders with status Paid, Shipped or Delivered only. Currency is Ghana cedi (GHS).
+* **Segments:** Inactive (no eligible order in the last 90 days of data) · New (registered or first bought in the last 30 days) · VIP (5+ orders and top-10% spending) · Regular (3+ orders) · Occasional (the rest).
+* **Recommendations:** category preference, then frequently bought together, then popularity (0.5 units + 0.3 rating + 0.2 review count, normalised).
+
+## Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| `Access denied for user` | Wrong `DB_USER` / `DB_PASSWORD` in `backend/.env`. Environment variables (`$env:DB_PASSWORD = '...'`) override the file. |
+| Banner says "The database is not available" | MySQL service not running, or wrong host/port. Start the `MySQL80` service. |
+| `mysql` is not recognised | Use the full path, e.g. `"C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe"`, or add that folder to PATH. |
+| Pages are empty | Load `data.sql` (step 1). |
+| A password containing `.` or `$` fails in PowerShell | Wrap it in single quotes. |

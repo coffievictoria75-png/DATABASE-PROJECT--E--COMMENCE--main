@@ -1,43 +1,79 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Commerce Insights</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/charts.js" defer></script>
+  <script src="/assets/stats.js" defer></script>
   <script src="/assets/app.js" defer></script>
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-overview" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
+      <symbol id="i-products" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5M12 13v8"/></symbol>
+      <symbol id="i-customers" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.4c2.2.7 3.5 2.6 3.5 5.6"/></symbol>
+      <symbol id="i-orders" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6"/></symbol>
+      <symbol id="i-analytics" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+      <symbol id="i-statistics" viewBox="0 0 24 24"><path d="M5 21V11M12 21V4M19 21v-7"/></symbol>
+      <symbol id="i-recs" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8L3 12Z"/><circle cx="7.5" cy="8.5" r="1.3"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"/></symbol>
+      <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3"/><rect x="7" y="14" width="10" height="7"/></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    </defs>
+  </svg>
+
   <aside class="sidebar" id="sidebar">
-    <a class="brand" href="/"><span class="brand-mark"><i class="bi bi-bar-chart-fill"></i></span><span class="brand-name">Commerce<span>Insights</span></span></a>
-    <p class="nav-label">WORKSPACE</p>
-    <nav id="navigation">
-      <a href="/" data-page="dashboard"><i class="bi bi-grid-1x2-fill"></i><span>Overview</span></a>
-      <a href="/products" data-page="products"><i class="bi bi-box-seam"></i><span>Products</span></a>
-      <a href="/customers" data-page="customers"><i class="bi bi-people"></i><span>Customers</span></a>
-      <a href="/orders" data-page="orders"><i class="bi bi-receipt"></i><span>Orders</span></a>
-      <a href="/analytics" data-page="analytics"><i class="bi bi-graph-up-arrow"></i><span>Analytics</span></a>
-      <a href="/recommendations" data-page="recommendations"><i class="bi bi-stars"></i><span>Recommendations</span></a>
+    <a class="brand" href="/"><span class="brand-mark"><svg class="icon"><use href="#i-statistics"/></svg></span><span class="brand-name">Commerce<span>Insights</span></span></a>
+    <nav id="navigation" aria-label="Main">
+      <a href="/" data-page="dashboard"><svg class="icon"><use href="#i-overview"/></svg><span>Overview</span></a>
+      <a href="/products" data-page="products"><svg class="icon"><use href="#i-products"/></svg><span>Products</span></a>
+      <a href="/customers" data-page="customers"><svg class="icon"><use href="#i-customers"/></svg><span>Customers</span></a>
+      <a href="/orders" data-page="orders"><svg class="icon"><use href="#i-orders"/></svg><span>Orders</span></a>
+      <a href="/analytics" data-page="analytics"><svg class="icon"><use href="#i-analytics"/></svg><span>Analytics</span></a>
+      <a href="/statistics" data-page="statistics"><svg class="icon"><use href="#i-statistics"/></svg><span>Statistics</span></a>
+      <a href="/recommendations" data-page="recommendations"><svg class="icon"><use href="#i-recs"/></svg><span>Recommendations</span></a>
     </nav>
-    <div class="sidebar-note"><i class="bi bi-database-check"></i><span>Connected to MySQL<br>Store analytics workspace</span></div>
+    <div class="sidebar-note"><span class="dot"></span><span><b>Live database</b>Connected to MySQL</span></div>
   </aside>
+
   <main class="main">
-    <header class="topbar"><button class="icon-button menu-toggle" id="menu-toggle" aria-label="Toggle sidebar"><i class="bi bi-list"></i></button><div class="topbar-right"><span class="status"><i></i> Live database</span><button class="icon-button" id="notification-button" aria-label="Notifications"><i class="bi bi-bell"></i></button><div class="profile"><span class="avatar">CI</span><span><b>Commerce Insights</b><small>Analytics workspace</small></span></div></div></header>
+    <header class="topbar"><button class="icon-button ghost-button" id="menu-toggle" aria-label="Open navigation"><svg class="icon"><use href="#i-menu"/></svg></button><strong>Commerce Insights</strong></header>
     <section class="content">
-      <div class="page-heading"><div><p class="eyebrow">STORE PERFORMANCE</p><h1 id="page-title">Overview</h1><p class="page-description" id="page-description">Monitor your store performance and customer insights.</p><span id="latest-date" class="muted"></span></div><div class="heading-tools"><div class="date-filter"><i class="bi bi-calendar3"></i><input id="date-from" type="date" aria-label="From date"><span>to</span><input id="date-to" type="date" aria-label="To date"></div><button class="primary-button" id="apply-dates">Apply</button></div></div>
-      <div id="notice" class="notice" hidden></div>
+      <div class="page-heading">
+        <div><h1 id="page-title">Overview</h1><p class="page-description" id="page-description"></p><span id="latest-date" class="muted"></span></div>
+        <div class="heading-tools"><div class="date-filter"><label>From<input id="date-from" type="date"></label><label>To<input id="date-to" type="date"></label></div><button id="apply-dates">Apply dates</button></div>
+      </div>
+      <div id="notice" class="notice" role="alert" hidden></div>
+
       <section id="overview" class="page-view">
-        <div class="cards" id="summary-cards"></div>
-        <div class="chart-grid"><div class="panel chart-panel span-2"><div class="panel-heading"><div><h2>Revenue over time</h2><p>Completed and paid orders · GHS</p></div><span class="chart-icon"><i class="bi bi-activity"></i></span></div><canvas id="revenue-chart" aria-label="Revenue over time"></canvas><p id="chart-empty" class="empty" hidden>Revenue data will appear when orders are loaded.</p></div><div class="panel chart-panel"><div class="panel-heading"><div><h2>Order status</h2><p>Order distribution</p></div></div><canvas id="status-chart" aria-label="Order status distribution"></canvas><p id="status-empty" class="empty" hidden>No order data to show.</p></div></div>
-        <div class="chart-grid lower-grid"><div class="panel chart-panel"><div class="panel-heading"><div><h2>Top-selling products</h2><p>Units sold</p></div><a href="/products">View products <i class="bi bi-arrow-up-right"></i></a></div><canvas id="products-chart" aria-label="Top-selling products"></canvas><p id="products-chart-empty" class="empty" hidden>No product sales yet.</p></div><div class="panel chart-panel"><div class="panel-heading"><div><h2>Customer activity</h2><p>Unique purchasing customers</p></div></div><canvas id="activity-chart" aria-label="Customer purchase trend"></canvas><p id="activity-empty" class="empty" hidden>No customer activity yet.</p></div></div>
-        <div class="panel"><div class="panel-heading"><div><h2>Best-selling products</h2><p>By units sold</p></div><a href="/products">View all <i class="bi bi-arrow-up-right"></i></a></div><div class="table-wrap"><table><thead><tr><th>Product</th><th>Units sold</th></tr></thead><tbody id="best-sellers"></tbody></table></div></div>
+        <div class="readout four" id="summary-cards"></div>
+        <div class="panel"><div class="panel-heading"><div><h2>Revenue by category</h2><p>Share of paid, shipped and delivered revenue</p></div><a href="/analytics">Full breakdown <svg class="icon"><use href="#i-right"/></svg></a></div><div id="category-mix"></div><p id="mix-empty" class="empty" hidden>No category revenue yet.</p></div>
+        <div class="chart-grid">
+          <div class="panel"><div class="panel-heading"><div><h2>Revenue over time</h2><p>Completed and paid orders, GHS per month</p></div></div><div class="chart-box" id="revenue-chart"></div><p id="chart-empty" class="empty" hidden>Revenue data will appear when orders are loaded.</p></div>
+          <div class="panel"><div class="panel-heading"><div><h2>Order status</h2><p>How orders are distributed</p></div></div><div class="chart-box" id="status-chart"></div><p id="status-empty" class="empty" hidden>No order data to show.</p></div>
+        </div>
+        <div class="chart-grid lower-grid">
+          <div class="panel"><div class="panel-heading"><div><h2>Top-selling products</h2><p>Units sold</p></div><a href="/products">View products <svg class="icon"><use href="#i-right"/></svg></a></div><div class="chart-box" id="products-chart"></div><p id="products-chart-empty" class="empty" hidden>No product sales yet.</p></div>
+          <div class="panel"><div class="panel-heading"><div><h2>Customer activity</h2><p>Unique purchasing customers per month</p></div></div><div class="chart-box" id="activity-chart"></div><p id="activity-empty" class="empty" hidden>No customer activity yet.</p></div>
+        </div>
       </section>
+
       <section id="table-view" class="page-view" hidden>
-        <div class="panel"><div class="filters"><input id="search" type="search" placeholder="Search by name"><select id="category-filter"><option value="">All categories</option></select><select id="sort-filter" hidden><option value="name">Sort: name</option><option value="price_low">Price: low to high</option><option value="price_high">Price: high to low</option><option value="rating">Top rated</option><option value="stock">Stock</option></select><button id="apply-filter">Search</button></div><div class="table-wrap"><table><thead id="table-head"></thead><tbody id="table-body"></tbody></table></div><p id="table-empty" class="empty" hidden>No records yet. Data will appear after the database is populated.</p></div>
+        <div class="panel">
+          <div class="filters"><input id="search" type="search" placeholder="Search by name" aria-label="Search"><select id="category-filter" aria-label="Filter"><option value="">All categories</option></select><select id="sort-filter" aria-label="Sort" hidden><option value="name">Sort: name</option><option value="price_low">Price: low to high</option><option value="price_high">Price: high to low</option><option value="rating">Top rated</option><option value="stock">Stock</option></select><button id="apply-filter">Search</button><button id="export-csv" class="ghost-button" title="Download the rows shown as a CSV file"><svg class="icon"><use href="#i-download"/></svg>Export CSV</button></div>
+          <div class="table-wrap"><table><thead id="table-head"></thead><tbody id="table-body"></tbody></table></div>
+          <p id="table-empty" class="empty" hidden>No records match. Try clearing the search or filters.</p>
+          <div class="pager" id="pager" hidden><span id="pager-info"></span><span class="pager-buttons"><button id="page-prev" class="ghost-button"><svg class="icon"><use href="#i-left"/></svg>Previous</button><button id="page-next" class="ghost-button">Next<svg class="icon"><use href="#i-right"/></svg></button></span></div>
+        </div>
       </section>
+
       <section id="analytics-view" class="page-view" hidden>
         <div class="panel"><div class="filters"><label>Group results by <select id="group-by"><option value="month">Month</option><option value="category">Category</option><option value="product">Product</option><option value="customer">Customer</option></select></label><button id="load-revenue">Load revenue</button></div><div class="table-wrap"><table><thead><tr><th>Group</th><th>Revenue (GHS)</th><th>Orders</th><th>Units</th><th>Share</th></tr></thead><tbody id="revenue-rows"></tbody></table></div><p id="revenue-empty" class="empty" hidden>No revenue data to show.</p></div>
         <div class="panel"><div class="panel-heading"><div><h2>Product performance</h2><p>Ranked by units sold</p></div></div><div class="table-wrap"><table><thead><tr><th>Product</th><th>Units</th><th>Revenue (GHS)</th><th>Rating</th><th>Popularity</th></tr></thead><tbody id="ranked-products"></tbody></table></div><p id="products-empty" class="empty" hidden>No product sales data to show.</p></div>
@@ -45,11 +81,37 @@
         <div class="panel"><div class="panel-heading"><div><h2>Category performance</h2><p>Revenue contribution by category</p></div></div><div class="table-wrap"><table><thead><tr><th>Category</th><th>Revenue (GHS)</th><th>Orders</th><th>Units</th><th>Share</th></tr></thead><tbody id="category-rows"></tbody></table></div><p id="category-empty" class="empty" hidden>No category sales data to show.</p></div>
         <div class="panel"><div class="panel-heading"><div><h2>Repeat customers</h2><p>Customers with more than one eligible order</p></div></div><div class="table-wrap"><table><thead><tr><th>Customer</th><th>Segment</th><th>Orders</th><th>Spending (GHS)</th><th>Days since last order</th></tr></thead><tbody id="repeat-customer-rows"></tbody></table></div><p id="repeat-empty" class="empty" hidden>No repeat customers in the selected data.</p></div>
       </section>
+
+      <section id="statistics-view" class="page-view" hidden>
+        <div class="stats-toolbar"><p>Every figure is calculated live from the MySQL data (eligible orders are Paid, Shipped and Delivered). Hover over a chart mark for its exact value.</p><button class="ghost-button" id="print-report"><svg class="icon"><use href="#i-print"/></svg>Print or save as PDF</button></div>
+
+        <h2 class="section-title">Descriptive statistics</h2>
+        <div class="readout stats" id="stat-kpis"></div>
+        <div class="chart-grid two"><div class="panel"><div class="panel-heading"><div><h2>Distribution of order values</h2><p>How much a typical order is worth</p></div></div><div class="chart-box" id="chart-order-hist"></div></div><div class="panel"><div class="panel-heading"><div><h2>Distribution of customer spending</h2><p>Total spent per customer</p></div></div><div class="chart-box" id="chart-spend-hist"></div></div></div>
+        <div class="chart-grid two"><div class="panel"><div class="panel-heading"><div><h2>Review ratings</h2><p>Count of reviews per star rating</p></div></div><div class="chart-box" id="chart-rating-dist"></div></div><div class="panel"><div class="panel-heading"><div><h2>Basket size</h2><p>Different products per order</p></div></div><div class="chart-box" id="chart-items-hist"></div></div></div>
+        <div class="panel"><div class="panel-heading"><div><h2>Summary table</h2><p id="desc-note"></p></div></div><div class="table-wrap"><table><thead><tr><th>Variable</th><th>n</th><th>Mean</th><th>Median</th><th>Std dev</th><th>Min</th><th>Q1</th><th>Q3</th><th>Max</th><th>Skew</th></tr></thead><tbody id="desc-table"></tbody></table></div></div>
+
+        <h2 class="section-title">Trend and forecast (linear regression)</h2>
+        <div class="readout stats" id="trend-kpis"></div>
+        <div class="panel"><div class="panel-heading"><div><h2>Monthly revenue, fitted trend and 3-month forecast</h2><p id="trend-conclusion"></p></div></div><div class="chart-box" id="chart-trend"></div></div>
+        <div class="panel"><div class="table-wrap"><table><thead><tr><th>Month</th><th>Revenue</th><th>Orders</th><th>Growth vs previous month</th></tr></thead><tbody id="growth-rows"></tbody></table></div></div>
+
+        <h2 class="section-title">Correlation</h2>
+        <div class="corr-grid" id="corr-cards"></div>
+        <div class="panel"><div class="panel-heading"><div><h2>Scatter plot with least-squares line</h2><p id="corr-note"></p></div><select id="scatter-choice" aria-label="Variable pair"><option value="price">Price vs units sold</option><option value="reviews">Reviews vs units sold</option><option value="rating">Rating vs units sold</option></select></div><div class="chart-box" id="chart-scatter"></div></div>
+
+        <h2 class="section-title">Hypothesis tests</h2>
+        <div class="panel"><div class="table-wrap"><table class="wide"><thead><tr><th>Question / test</th><th>Null hypothesis</th><th>Statistic</th><th>p-value</th><th>Decision (5%)</th><th>Interpretation</th></tr></thead><tbody id="hyp-rows"></tbody></table></div><p class="muted small" id="hyp-note"></p></div>
+
+
       <section id="recommendations-view" class="page-view" hidden>
         <div class="panel"><div class="filters"><label>Select customer <select id="customer-id"><option value="">Choose a customer</option></select></label><button id="load-recommendations">Show recommendations</button></div><p id="recommendation-empty" class="empty" hidden>Select a customer to see suggestions based on their purchase history.</p><div class="table-wrap"><table><thead><tr><th>Product</th><th>Category</th><th>Price (GHS)</th><th>Recommendation type</th><th>Why it was suggested</th></tr></thead><tbody id="recommendation-rows"></tbody></table></div></div>
       </section>
+
       <footer>Values come from the connected MySQL database. Prices and revenue are shown in Ghana cedi (GHS).</footer>
     </section>
   </main>
+
+  <div class="modal" id="modal" hidden><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title"><h2 id="modal-title"></h2><div id="modal-body"></div><button class="icon-button ghost-button modal-close" id="modal-close" aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button></div></div>
 </body>
 </html>
