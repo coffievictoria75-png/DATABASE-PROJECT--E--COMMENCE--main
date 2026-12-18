@@ -9,6 +9,27 @@ A Flask web application backed by a MySQL database. Flask serves the browser das
 
 Documentation: [`docs/TECHNICAL_REPORT.md`](docs/TECHNICAL_REPORT.md) · [`docs/MARKING_MAP.md`](docs/MARKING_MAP.md) · [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md)
 
+## Quick start in VS Code (recommended)
+
+Run everything from the VS Code terminal so you are always in the right folder.
+
+1. Install Python 3.10+, MySQL 8+, Git and VS Code.
+2. Clone the repo, then in VS Code choose **File > Open Folder** and open the project folder (the one that contains `run.py`).
+3. Open the terminal: **Terminal > New Terminal** (or press Ctrl and the backtick key).
+4. Build the database once (section 1 below). Use a **Command Prompt** terminal for this step: click the arrow next to the **+** in the terminal panel and pick *Command Prompt*.
+5. Switch back to a **PowerShell** terminal and run:
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r backend\requirements.txt
+python run.py
+```
+
+6. Open <http://127.0.0.1:5000>. Stop with `Ctrl+C`.
+
+Common mistake: `python run.py` only works from the folder that contains `run.py`. If you see "can't open file", run `cd` into the project folder first.
+
 ## Requirements
 
 - Python 3.10 or newer
